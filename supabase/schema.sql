@@ -110,3 +110,14 @@ create policy "own files read" on storage.objects for select using (bucket_id='d
 create policy "own files write" on storage.objects for insert with check (bucket_id='documents' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "own files delete" on storage.objects for delete using (bucket_id='documents' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "anyone can submit lead" on leads for insert to anon, authenticated with check (true);
+
+-- Table privileges (needed on projects without default grants)
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+revoke insert, delete on profiles from authenticated;
+revoke insert, update, delete on subscriptions from authenticated;
+revoke update, delete on usage_events from authenticated;
+revoke select, update, delete on leads from authenticated;
+grant insert on leads to anon, authenticated;
+grant usage on all sequences in schema public to authenticated, service_role;
