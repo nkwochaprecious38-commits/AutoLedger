@@ -13,20 +13,28 @@ export default function Home() {
   return (
     <>
       {/* 1 Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-violet-mist via-white to-white pb-20 pt-16 text-center md:pt-24">
-        <div className="wrap">
-          <span className="chip fade-up">AutoLedger 2.0 · AI software + accounting services</span>
-          <h1 className="h1 fade-up mx-auto mt-6 max-w-4xl">Accounting platform <span className="text-violet">or accounting services?</span></h1>
-          <p className="lead mx-auto mt-6 max-w-2xl">You can now get both: AutoLedger&apos;s AI-native accounting software, with expert services layered on whenever you need them.</p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/book-a-demo" className="btn btn-primary">Book a demo</Link>
-            <Link href="/signup" className="btn btn-ghost">See AutoLedger in action</Link>
-            <Link href="/contact" className="btn text-ink/70 hover:text-ink">Chat with an expert →</Link>
+      <section className="bg-paper pb-16 pt-12 md:pt-20">
+        <div className="wrap grid items-center gap-10 lg:grid-cols-[1.05fr_1fr]">
+          <div>
+            <span className="fade-up inline-flex items-center gap-2 rounded-full border border-mint bg-mint/20 px-4 py-1.5 font-mono text-[11px] uppercase tracking-wide md:text-xs"><span className="h-2 w-2 rounded-full bg-emerald-500" />Introducing AutoLedger 2.0: AI-native accounting software + services</span>
+            <h1 className="fade-up mt-6 text-[40px] font-normal leading-[1.1] tracking-[-0.03em] md:text-[60px]">Accounting platform or accounting services?</h1>
+            <p className="lead mt-6 max-w-lg">You can now get both: AutoLedger&apos;s AI-native accounting software, plus expert accounting services layered on whenever you need them.</p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link href="/book-a-demo" className="btn btn-dark !rounded-md">Book a demo</Link>
+              <Link href="/signup" className="btn btn-ghost !rounded-md !border-ink">See AutoLedger in action</Link>
+            </div>
+            <Link href="/contact" className="mt-6 inline-flex items-center gap-2 font-medium">Chat with an expert <ArrowRight size={18} /></Link>
+            <p className="mt-5 text-sm text-ink/60">14-day free trial · Add accounting services · Trusted by growing teams</p>
           </div>
-          <p className="mt-5 text-sm text-ink/55">14-day free trial · Add accounting services · Trusted by growing teams</p>
-          <div className="mx-auto mt-14 max-w-5xl"><DashboardMock /></div>
+          <div className="relative flex aspect-[5/3] flex-col items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-violet-soft via-[#b79cf0] to-violet text-center text-white">
+            <p className="font-mono text-[11px] uppercase tracking-wide text-white/80">Now offering accounting software + bookkeeping services</p>
+            <h2 className="mt-4 text-3xl font-medium leading-tight md:text-4xl">Expert Reviewed<br />or Full Service</h2>
+            <p className="mt-3 text-white/85">Expert reviewed starting at $99</p>
+            <Link href="/book-a-demo" className="absolute bottom-4 right-4 flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-xs text-ink">See the full walkthrough <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-white">▶</span></Link>
+          </div>
         </div>
       </section>
+      <section className="wrap pb-6"><div className="-mt-2 max-w-5xl mx-auto"><DashboardMock /></div></section>
 
       {/* 2 Stats */}
       <section className="wrap py-14">

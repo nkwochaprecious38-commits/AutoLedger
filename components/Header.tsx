@@ -9,7 +9,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [mob, setMob] = useState<string | null>(null);
   return (
-    <header className="sticky top-0 z-50 border-b border-ink/5 bg-white/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-ink/5 bg-paper/95 backdrop-blur-xl">
       <div className="wrap flex h-[68px] items-center justify-between">
         <Link href="/" aria-label="AutoLedger home"><Logo /></Link>
         <nav className="hidden items-center gap-1 lg:flex">
@@ -30,8 +30,8 @@ export function Header() {
         </nav>
         <div className="hidden items-center gap-2 lg:flex">
           <Link href="/login" className="px-3 text-[15px] font-medium text-ink/80 hover:text-ink">Sign in</Link>
-          <Link href="/book-a-demo" className="btn btn-ghost !py-2.5">Book a demo</Link>
-          <Link href="/signup" className="btn btn-primary !py-2.5">Try for free</Link>
+          <Link href="/book-a-demo" className="btn btn-dark !rounded-md !py-2.5">Book a demo</Link>
+          <Link href="/signup" className="btn !rounded-md !bg-violet-soft !py-2.5 text-ink hover:!bg-violet">Try for free</Link>
         </div>
         <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X /> : <Menu />}</button>
       </div>
