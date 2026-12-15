@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { supabaseServer } from '@/lib/supabase/server';
-import { gemini, consumeCredits } from '@/lib/ai';
+import { gemini, consumeCredits, aiConfigured } from '@/lib/ai';
 import { summarize, byCategory } from '@/lib/finance';
 export async function POST(req: Request) {
   const body = z.object({ message: z.string().min(1).max(2000) }).safeParse(await req.json().catch(() => null));
@@ -9,6 +9,7 @@ export async function POST(req: Request) {
   const sb = supabaseServer();
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  if (!aiConfigured()) return NextResponse.json({ error: 'AI is not configured. Set GEMINI_API_KEY on the server.' }, { status: 503 });
   const credit = await consumeCredits(sb, user.id, 'chat');
   if (!credit.ok) return NextResponse.json({ error: credit.error }, { status: 402 });
   const [{ data: txs }, { data: accts }, { data: hist }] = await Promise.all([

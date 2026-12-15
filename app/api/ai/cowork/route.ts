@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabaseServer } from '@/lib/supabase/server';
-import { gemini, consumeCredits } from '@/lib/ai';
+import { gemini, consumeCredits, aiConfigured } from '@/lib/ai';
 import { detectSubscriptions } from '@/lib/finance';
 // Detection is deterministic; AI only writes the review notes.
 export async function POST() {
@@ -11,6 +11,7 @@ export async function POST() {
   const subs = detectSubscriptions((txs || []).map((x) => ({ ...x, amount: Number(x.amount) })));
   const total = subs.reduce((s, x) => s + x.monthly, 0);
   if (!subs.length) return NextResponse.json({ subs, total, notes: 'No recurring charges detected yet. Import at least two months of transactions.' });
+  if (!aiConfigured()) return NextResponse.json({ error: 'AI is not configured. Set GEMINI_API_KEY on the server.' }, { status: 503 });
   const credit = await consumeCredits(sb, user.id, 'cowork');
   if (!credit.ok) return NextResponse.json({ error: credit.error }, { status: 402 });
   let notes = '';

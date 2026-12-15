@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { supabaseServer } from '@/lib/supabase/server';
-import { gemini, consumeCredits } from '@/lib/ai';
+import { gemini, consumeCredits, aiConfigured } from '@/lib/ai';
 const Out = z.array(z.object({ id: z.string(), category: z.string(), confidence: z.number().min(0).max(1) }));
 export async function POST() {
   const sb = supabaseServer();
@@ -10,6 +10,7 @@ export async function POST() {
   const { data: cats } = await sb.from('categories').select('name');
   const { data: txs } = await sb.from('transactions').select('id,description,amount').eq('status', 'pending').limit(40);
   if (!txs?.length) return NextResponse.json({ updated: 0, message: 'No uncategorized transactions.' });
+  if (!aiConfigured()) return NextResponse.json({ error: 'AI is not configured. Set GEMINI_API_KEY on the server.' }, { status: 503 });
   const credit = await consumeCredits(sb, user.id, 'categorize');
   if (!credit.ok) return NextResponse.json({ error: credit.error }, { status: 402 });
   try {
