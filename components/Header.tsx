@@ -30,8 +30,7 @@ export function Header() {
         </nav>
         <div className="hidden items-center gap-2 lg:flex">
           <Link href="/login" className="px-3 text-[15px] font-medium text-ink/80 hover:text-ink">Sign in</Link>
-          <Link href="/book-a-demo" className="btn btn-dark !rounded-md !py-2.5">Book a demo</Link>
-          <Link href="/signup" className="btn !rounded-md !bg-violet-soft !py-2.5 text-ink hover:!bg-violet">Try for free</Link>
+          <Link href="/signup" className="btn btn-dark !rounded-md !py-2.5">Get started</Link>
         </div>
         <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X /> : <Menu />}</button>
       </div>
@@ -44,8 +43,7 @@ export function Header() {
             </div>
           ) : <Link key={n.label} href={n.href} onClick={() => setOpen(false)} className="block border-b border-ink/5 py-4 text-[17px] font-medium">{n.label}</Link>)}
           <div className="mt-5 grid gap-3">
-            <Link href="/signup" className="btn btn-primary">Try for free</Link>
-            <Link href="/book-a-demo" className="btn btn-ghost">Book a demo</Link>
+            <Link href="/signup" className="btn btn-primary">Get started</Link>
             <Link href="/login" className="btn btn-ghost">Sign in</Link>
           </div>
         </div>

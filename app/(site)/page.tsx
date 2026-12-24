@@ -20,7 +20,7 @@ export default function Home() {
             <h1 className="fade-up mt-6 text-[40px] font-normal leading-[1.1] tracking-[-0.03em] md:text-[60px]">Accounting platform or accounting services?</h1>
             <p className="lead mt-6 max-w-lg">You can now get both: AutoLedger&apos;s AI-native accounting software, plus expert accounting services layered on whenever you need them.</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/book-a-demo" className="btn btn-dark !rounded-md">Book a demo</Link>
+              <Link href="/signup" className="btn btn-dark !rounded-md">Get started</Link>
               <Link href="/signup" className="btn btn-ghost !rounded-md !border-ink">See AutoLedger in action</Link>
             </div>
             <Link href="/contact" className="mt-6 inline-flex items-center gap-2 font-medium">Chat with an expert <ArrowRight size={18} /></Link>
@@ -30,7 +30,7 @@ export default function Home() {
             <p className="font-mono text-[11px] uppercase tracking-wide text-white/80">Now offering accounting software + bookkeeping services</p>
             <h2 className="mt-4 text-3xl font-medium leading-tight md:text-4xl">Expert Reviewed<br />or Full Service</h2>
             <p className="mt-3 text-white/85">Expert reviewed starting at $99</p>
-            <Link href="/book-a-demo" className="absolute bottom-4 right-4 flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-xs text-ink">See the full walkthrough <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-white">▶</span></Link>
+            <Link href="/signup" className="absolute bottom-4 right-4 flex items-center gap-3 rounded-xl bg-white px-4 py-3 text-xs text-ink">See the full walkthrough <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-white">▶</span></Link>
           </div>
         </div>
       </section>
@@ -160,7 +160,7 @@ export default function Home() {
       <section className="bg-violet-mist py-16 md:py-24">
         <div className="wrap grid items-center gap-10 lg:grid-cols-2">
           <h2 className="h2">Accountants do your books every month, and you see every step.</h2>
-          <div><p className="lead">Every categorization, reconciliation and adjustment shows who made it, when, and why, so your accountant&apos;s work is never a black box.</p><Link href="/book-a-demo" className="btn btn-primary mt-7">Book a demo</Link></div>
+          <div><p className="lead">Every categorization, reconciliation and adjustment shows who made it, when, and why, so your accountant&apos;s work is never a black box.</p><Link href="/signup" className="btn btn-primary mt-7">Get started</Link></div>
         </div>
       </section>
 
@@ -178,7 +178,7 @@ export default function Home() {
         <div className="rounded-[32px] bg-ink p-8 text-white md:p-14">
           <h2 className="h2 max-w-3xl">Leave legacy accounting &amp; manual processes behind. <span className="text-mint">Keep everything that matters.</span></h2>
           <p className="mt-5 max-w-xl text-white/65">Import your history in minutes. Your books carry forward and keep running at AI speed.</p>
-          <div className="mt-8 flex gap-3"><Link href="/book-a-demo" className="btn btn-mint">Book a demo →</Link><Link href="/contact" className="btn border border-white/25 text-white hover:bg-white/10">Chat with an expert</Link></div>
+          <div className="mt-8 flex gap-3"><Link href="/signup" className="btn btn-mint">Get started →</Link><Link href="/contact" className="btn border border-white/25 text-white hover:bg-white/10">Chat with an expert</Link></div>
           <div className="mt-12 grid gap-4 lg:grid-cols-3">
             {[['Right now', 'Get started', ['Guided onboarding', 'Connect your integrations in one click', 'Bring your accountant or find one in our network', 'Import from QuickBooks (optional)']], ['In 5 min', 'See instant results', ['AI agents categorize from day one', '85–90% automated, no rules to write', 'Real-time financials immediately']], ['1st of month', 'Get results faster', ['Up to 50% faster month-end close', 'Agents prepare reconciliations for your review', 'Always accurate, always current']]].map(([w, t, l]: any) => (
               <div key={w} className="rounded-3xl border border-white/10 bg-white/5 p-7"><span className="chip !bg-mint !text-ink">{w}</span><div className="mt-4 text-xl font-semibold">{t}</div><div className="mt-5"><Ticks light items={l} /></div></div>

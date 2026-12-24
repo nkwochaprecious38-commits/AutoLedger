@@ -8,8 +8,7 @@ export function Cta({ title = 'Accurate books. AI speed. Starting now.', sub = '
         <h2 className="h2 relative mx-auto max-w-3xl">{title}</h2>
         <p className="relative mx-auto mt-5 max-w-xl text-lg text-white/70">{sub}</p>
         <div className="relative mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link href="/signup" className="btn btn-mint">Try for free</Link>
-          <Link href="/book-a-demo" className="btn border border-white/30 text-white hover:bg-white/10">Book a demo</Link>
+          <Link href="/signup" className="btn btn-mint">Get started</Link>
           <Link href="/contact" className="btn text-white/80 hover:text-white">Chat with an expert →</Link>
         </div>
       </div>

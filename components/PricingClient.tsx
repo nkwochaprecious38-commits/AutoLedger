@@ -43,7 +43,7 @@ export function PricingClient({ loggedIn }: { loggedIn: boolean }) {
             </div>
           ))}
         </div>
-        <p className="mt-6 text-center text-sm text-ink/55">Need higher volume, subledgers or dedicated onboarding? <Link href="/book-a-demo" className="font-semibold text-violet">Talk to us about Scale.</Link></p>
+        <p className="mt-6 text-center text-sm text-ink/55">Need higher volume, subledgers or dedicated onboarding? <Link href="/contact" className="font-semibold text-violet">Talk to us about Scale.</Link></p>
       </section>
 
       <section className="bg-paper py-16 md:py-24">
@@ -64,7 +64,7 @@ export function PricingClient({ loggedIn }: { loggedIn: boolean }) {
               <div className="chip">{band === 0 ? `${tier === 'core' ? 'Core' : 'Complete'} + Expert Reviewed` : 'Complete + Full Service'}</div>
               {svc ? <div className="mt-5 text-5xl font-semibold">${base + svc}<span className="text-lg font-normal text-ink/50">/mo</span></div> : <div className="mt-5 text-3xl font-semibold">Custom pricing</div>}
               <p className="mt-2 text-sm text-ink/60">{svc ? `Includes software ($${base}) + service ($${svc}).` : 'Volume at this level is scoped with you.'}</p>
-              <div className="mt-6 flex gap-3"><Link href="/book-a-demo" className="btn btn-primary">Talk to us</Link><Link href="/book-a-demo" className="btn btn-ghost">Book a demo</Link></div>
+              <div className="mt-6 flex gap-3"><Link href="/signup" className="btn btn-primary">Get started</Link><Link href="/contact" className="btn btn-ghost">Talk to us</Link></div>
             </div>
           </div>
           <div className="mt-6 grid gap-5 lg:grid-cols-2">
@@ -79,7 +79,7 @@ export function PricingClient({ loggedIn }: { loggedIn: boolean }) {
         <p className="lead mt-3">Available with an active AutoLedger subscription.</p>
         {[['One-off and project-based support', ADDONS_ONE], ['Ongoing finance support', ADDONS_ON]].map(([t, list]: any) => (
           <div key={t} className="mt-12"><h3 className="h3">{t}</h3>
-            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{list.map(([n, p, u, d]: string[]) => <div key={n} className="card flex flex-col p-6"><div className="font-semibold">{n}</div><div className="mt-2 text-3xl font-semibold tracking-tight">{p}</div><div className="text-xs text-ink/50">{u}</div><p className="mt-3 flex-1 text-sm text-ink/65">{d}</p><Link href="/book-a-demo" className="mt-4 text-sm font-semibold text-violet">Book a demo →</Link></div>)}</div>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{list.map(([n, p, u, d]: string[]) => <div key={n} className="card flex flex-col p-6"><div className="font-semibold">{n}</div><div className="mt-2 text-3xl font-semibold tracking-tight">{p}</div><div className="text-xs text-ink/50">{u}</div><p className="mt-3 flex-1 text-sm text-ink/65">{d}</p><Link href="/signup" className="mt-4 text-sm font-semibold text-violet">Get started →</Link></div>)}</div>
           </div>
         ))}
       </section>

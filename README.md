@@ -3,7 +3,7 @@
 AI-native accounting software with optional accounting services. Next.js 14 (App Router), TypeScript, Tailwind, Supabase (auth, Postgres, storage, RLS), Gemini, Stripe payment links.
 
 ## What is implemented
-- **Public site:** homepage (hero, stats, two-ways, trust strip, AI suite, services, help picker, platform, integrations, visibility, customer stories, migration timeline, accountants, CTA, FAQ), pricing (monthly/yearly toggle, services estimator slider, eligibility, add-ons, FAQ), product/company/resource/legal pages, contact and demo forms (saved to `leads`), time-savings calculator.
+- **Public site:** homepage (hero, stats, two-ways, trust strip, AI suite, services, help picker, platform, integrations, visibility, customer stories, migration timeline, accountants, CTA, FAQ), pricing (monthly/yearly toggle, services estimator slider, eligibility, add-ons, FAQ), product/company/resource/legal pages, contact form (saved to `leads`), time-savings calculator.
 - **Auth:** sign up, log in, log out, password recovery/reset, middleware-protected `/app/*`.
 - **App:** overview (cash, burn, runway, margin, charts), transactions (manual add, CSV import, AI categorization with approve flow), invoices, reports (P&L), AI Chat (grounded in your data), AI Cowork (deterministic subscription detection + AI notes), documents (Supabase Storage), integrations status, billing + usage, settings (profile, accounts, password, notifications).
 - **AI safety:** all arithmetic is deterministic (`lib/finance.ts`); the model only categorizes and explains. Credits are enforced server-side per plan (`lib/ai.ts`).

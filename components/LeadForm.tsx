@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-export function LeadForm({ kind }: { kind: 'demo' | 'contact' }) {
+export function LeadForm({ kind }: { kind: 'contact' }) {
   const [st, setSt] = useState<'idle' | 'busy' | 'ok' | string>('idle');
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setSt('busy');
@@ -15,7 +15,7 @@ export function LeadForm({ kind }: { kind: 'demo' | 'contact' }) {
       <div><label className="label">Company</label><input name="company" className="input" /></div>
       <div><label className="label">How can we help?</label><textarea name="message" rows={4} className="input" /></div>
       {st !== 'idle' && st !== 'busy' && <p className="text-sm text-red-600">{st}</p>}
-      <button disabled={st === 'busy'} className="btn btn-primary w-full">{st === 'busy' ? 'Sending…' : kind === 'demo' ? 'Book a demo' : 'Send message'}</button>
+      <button disabled={st === 'busy'} className="btn btn-primary w-full">{st === 'busy' ? 'Sending…' : 'Send message'}</button>
     </form>
   );
 }
